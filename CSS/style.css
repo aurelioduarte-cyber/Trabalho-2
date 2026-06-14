@@ -1,0 +1,521 @@
+/* ==========================================================================
+   1. DESIGN SYSTEM & VARIÁVEIS (Ordem Alfabética de Propriedades)
+   ========================================================================== */
+:root {
+  --accent-color: #059669;
+  --bg-card: #ffffff;
+  --bg-main: #f8fafc;
+  --border-color: #e2e8f0;
+  --primary-color: #1e3a8a;
+  --primary-light: #3b82f6;
+  --radius: 8px;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   2. RESET & ESTILOS GERAIS
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5 {
+  color: var(--primary-color);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+p {
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--primary-light);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--primary-color);
+}
+
+hr {
+  background: var(--border-color);
+  border: 0;
+  height: 1px;
+  margin: 3rem 0;
+}
+
+img {
+  border-radius: var(--radius);
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+main {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 2rem 1.5rem;
+}
+
+main > h1 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   3. HEADER, NAVEGAÇÃO & MENU HAMBÚRGUER
+   ========================================================================== */
+header {
+  align-items: center;
+  background-color: var(--bg-card);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header img {
+  border-radius: 0;
+  height: 50px;
+}
+
+/* Menu desktop padrão */
+nav ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+nav a {
+  border-radius: var(--radius);
+  color: var(--text-main);
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+}
+
+nav a:hover, nav a.active {
+  background-color: var(--bg-main);
+  color: var(--primary-light);
+}
+
+/* Menu Hambúrguer (Oculto no Desktop via CSS Puro) */
+.menu-toggle {
+  cursor: pointer;
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  background-color: var(--primary-color);
+  border-radius: 2px;
+  height: 3px;
+  transition: var(--transition);
+  width: 25px;
+}
+
+#menu-checkbox {
+  display: none;
+}
+
+/* ==========================================================================
+   4. PÁGINA: INÍCIO (APRESENTAÇÃO & GALERIA)
+   ========================================================================== */
+#apresentacao {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+#apresentacao p {
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  margin: 0 auto 2rem auto;
+  max-width: 800px;
+}
+
+figcaption {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+/* Galeria de Imagens Requisitada */
+.galeria-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: 2rem;
+}
+
+.galeria-item {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+}
+
+.galeria-item img {
+  border-radius: var(--radius);
+  transition: var(--transition);
+  width: 100%;
+}
+
+.galeria-item:hover img {
+  transform: scale(1.05);
+}
+
+/* Bonus: Animação sutil de entrada */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animated-section {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* ==========================================================================
+   5. PÁGINA: SOBRE NÓS (HISTÓRIA & EQUIPE)
+   ========================================================================== */
+#sobre h2 {
+  border-left: 5px solid var(--primary-light);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  padding-left: 0.75rem;
+}
+
+#historia {
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+  margin-bottom: 3rem;
+  padding: 2rem;
+}
+
+.grid-equipe {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.card-membro {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.card-membro:hover {
+  border-color: var(--primary-light);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transform: translateY(-5px);
+}
+
+.card-membro img {
+  border: 3px solid var(--bg-main);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  height: 120px;
+  margin: 0 auto 1rem auto;
+  object-fit: cover;
+  width: 120px;
+}
+
+/* ==========================================================================
+   6. PÁGINA: CURSOS & TABELA COMPARATIVA
+   ========================================================================== */
+#cursos h2 {
+  border-left: 5px solid var(--accent-color);
+  font-size: 2rem;
+}
+
+.container-cursos {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  margin: 2rem 0;
+}
+
+.curso-item {
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  border-top: 4px solid var(--primary-color);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+  padding: 2rem;
+  transition: var(--transition);
+}
+
+.curso-item:nth-child(2), 
+.curso-item:nth-child(3),
+.curso-item:nth-child(4) {
+  border-top-color: var(--accent-color);
+}
+
+.curso-item:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+.curso-item ul {
+  margin-left: 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.curso-item li {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Tabela Responsiva */
+.table-container {
+  margin: 2rem 0;
+  overflow-x: auto; /* Garante scroll horizontal no mobile */
+  width: 100%;
+}
+
+table {
+  background-color: var(--bg-card);
+  border-collapse: collapse;
+  border-radius: var(--radius);
+  overflow: hidden;
+  width: 100%;
+}
+
+caption {
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  text-align: left;
+}
+
+th, td {
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem;
+  text-align: left;
+}
+
+th {
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: 600;
+}
+
+tr:nth-child(even) {
+  background-color: var(--bg-main);
+}
+
+tr:hover {
+  background-color: #f1f5f9;
+}
+
+/* ==========================================================================
+   7. PÁGINA: CONTATO & FORMULÁRIO COMPLETO
+   ========================================================================== */
+#contato h2 {
+  border-left: 5px solid var(--primary-color);
+  font-size: 2rem;
+  padding-left: 0.75rem;
+}
+
+address {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  font-style: normal;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+}
+
+address p {
+  margin-bottom: 0.5rem;
+}
+
+iframe {
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  margin: 1.5rem 0;
+  width: 100%;
+}
+
+form {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+  margin-top: 1.5rem;
+  padding: 2.5rem;
+}
+
+form p {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  color: var(--text-main);
+  display: inline-block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  transition: var(--transition);
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  background-color: #ffffff;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  outline: none;
+}
+
+input[type="checkbox"] {
+  margin-right: 0.5rem;
+  transform: scale(1.1);
+}
+
+button {
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-right: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  transition: var(--transition);
+}
+
+button[type="submit"] {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--primary-light);
+}
+
+button[type="reset"] {
+  background-color: var(--border-color);
+  color: var(--text-main);
+}
+
+button[type="reset"]:hover {
+  background-color: #cbd5e1;
+}
+
+/* ==========================================================================
+   8. RODAPÉ (FOOTER)
+   ========================================================================== */
+footer {
+  background-color: var(--primary-color);
+  color: #f1f5f9;
+  margin-top: 4rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+footer p:first-child {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+footer p {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   9. BREAKPOINTS & RESPONSIVIDADE (MEDIA QUERIES)
+   ========================================================================== */
+
+/* TABLET (768px até 1023px) */
+@media (max-width: 1023px) {
+  main > h1 {
+    font-size: 2.2rem;
+  }
+}
+
+/* MOBILE (Até 767px) - Reestruturação Completa */
+@media (max-width: 767px) {
+  header {
+    padding: 1rem;
+  }
+
+  .menu-toggle {
+    display: flex; /* Exibe o botão hamburguer */
+  }
+
+  /* Transforma a lista de links em menu vertical suspenso */
+  nav ul {
+    background-color: var(--bg-card);
+    border-bottom: 2px solid var(--border-color);
+    display: none;
+    flex-direction: column;
+    left: 0;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  }
+
+  nav a {
+    border-radius: 0;
+    display: block;
+    padding: 1rem 2rem;
+    width: 100%;
+  }
+
+  /* Gatilho sem JavaScript: quando o checkbox invisível for marcado, mostra o menu */
+  #menu-checkbox:checked ~ nav ul {
+    display: flex;
+  }
+
+  main > h1 {
+    font-size: 1.8rem;
+  }
+
+  form {
+    padding: 1.5rem;
+  }
+}
+
+/* DESKTOP LARGE (1024px+) */
+@media (min-width: 1024px) {
+  main > h1 {
+    font-size: 3rem;
+  }
+}
